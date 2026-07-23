@@ -1,0 +1,1350 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Poppins, sans-serif;
+}
+
+body {
+  background: #faf8f6;
+}
+
+/* HEADER */
+
+header {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  padding: 20px 80px;
+
+  background: #4e342e;
+
+  position: fixed;
+
+  width: 100%;
+
+  top: 0;
+
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 30px;
+
+  font-weight: bold;
+
+  color: #fff;
+}
+
+nav a {
+  color: white;
+
+  text-decoration: none;
+
+  margin-left: 25px;
+
+  font-size: 17px;
+
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #ffb74d;
+}
+
+.login {
+  background: #795548;
+
+  padding: 10px 18px;
+
+  border-radius: 8px;
+}
+
+.register {
+  background: #ff9800;
+
+  padding: 10px 18px;
+
+  border-radius: 8px;
+}
+
+.cart {
+  font-size: 22px;
+}
+
+/* BANNER */
+
+.banner {
+  height: 100vh;
+
+  background: url("https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1600");
+
+  background-size: cover;
+
+  background-position: center;
+
+  display: flex;
+
+  align-items: center;
+
+  padding-left: 100px;
+}
+
+.content {
+  color: white;
+
+  max-width: 600px;
+}
+
+.content h1 {
+  font-size: 60px;
+
+  margin-bottom: 20px;
+}
+
+.content p {
+  font-size: 20px;
+
+  margin-bottom: 30px;
+}
+
+.content button {
+  padding: 15px 35px;
+
+  background: #ff9800;
+
+  border: none;
+
+  font-size: 18px;
+
+  color: white;
+
+  border-radius: 10px;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.content button:hover {
+  background: #fb8c00;
+}
+
+/* PRODUCT */
+
+.product {
+  padding: 80px;
+}
+
+.product h2 {
+  text-align: center;
+
+  font-size: 40px;
+
+  margin-bottom: 50px;
+
+  color: #4e342e;
+}
+
+.list {
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  gap: 30px;
+}
+
+.card {
+  background: white;
+
+  border-radius: 15px;
+
+  overflow: hidden;
+
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+}
+
+.card img {
+  width: 100%;
+
+  height: 250px;
+
+  object-fit: cover;
+}
+
+.card h3 {
+  padding: 15px;
+}
+
+.card p {
+  padding-left: 15px;
+
+  font-size: 20px;
+
+  color: #ff5722;
+
+  font-weight: bold;
+}
+
+.card button {
+  width: 90%;
+
+  margin: 15px;
+
+  padding: 12px;
+
+  background: #6d4c41;
+
+  color: white;
+
+  border: none;
+
+  border-radius: 10px;
+
+  cursor: pointer;
+}
+
+/* FOOTER */
+
+footer {
+  background: #4e342e;
+
+  color: white;
+
+  text-align: center;
+
+  padding: 40px;
+
+  margin-top: 80px;
+}
+
+footer p {
+  margin-top: 10px;
+}
+.menu {
+  padding: 120px 80px;
+}
+
+.menu h1 {
+  text-align: center;
+
+  margin-bottom: 40px;
+
+  font-size: 45px;
+
+  color: #5d4037;
+}
+
+#search {
+  display: block;
+
+  margin: auto;
+
+  width: 400px;
+
+  padding: 15px;
+
+  border-radius: 10px;
+
+  border: 1px solid #ccc;
+
+  font-size: 16px;
+
+  margin-bottom: 40px;
+}
+
+.product-list {
+  display: grid;
+
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+
+  gap: 30px;
+}
+
+.product {
+  background: white;
+
+  border-radius: 15px;
+
+  overflow: hidden;
+
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+
+  transition: 0.3s;
+}
+
+.product:hover {
+  transform: translateY(-8px);
+}
+
+.product img {
+  width: 100%;
+
+  height: 240px;
+
+  object-fit: cover;
+}
+
+.product h3 {
+  padding: 15px;
+}
+
+.product p {
+  padding-left: 15px;
+
+  font-weight: bold;
+
+  font-size: 22px;
+
+  color: #ff5722;
+}
+
+.product button {
+  margin: 15px;
+
+  width: 90%;
+
+  padding: 12px;
+
+  background: #6d4c41;
+
+  color: white;
+
+  border: none;
+
+  border-radius: 10px;
+
+  cursor: pointer;
+}
+/*==========================
+GIỎ HÀNG
+===========================*/
+
+.cart-panel {
+  position: fixed;
+
+  top: 0;
+
+  right: -420px;
+
+  width: 420px;
+
+  height: 100%;
+
+  background: white;
+
+  box-shadow: -5px 0 20px rgba(0, 0, 0, 0.3);
+
+  transition: 0.4s;
+
+  z-index: 9999;
+
+  display: flex;
+
+  flex-direction: column;
+}
+
+.cart-panel.active {
+  right: 0;
+}
+
+.cart-header {
+  display: flex;
+
+  justify-content: space-between;
+
+  padding: 20px;
+
+  background: #6d4c41;
+
+  color: white;
+}
+
+.cart-header button {
+  background: none;
+
+  border: none;
+
+  font-size: 24px;
+
+  color: white;
+
+  cursor: pointer;
+}
+
+#cartItems {
+  flex: 1;
+
+  overflow: auto;
+
+  padding: 20px;
+}
+
+.cart-item {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  margin-bottom: 20px;
+
+  border-bottom: 1px solid #ddd;
+
+  padding-bottom: 15px;
+}
+
+.cart-item button {
+  padding: 5px 10px;
+
+  border: none;
+
+  background: #ff9800;
+
+  color: white;
+
+  cursor: pointer;
+
+  border-radius: 5px;
+
+  margin: 0 3px;
+}
+
+.cart-footer {
+  padding: 20px;
+
+  border-top: 1px solid #ddd;
+}
+
+.checkout {
+  width: 100%;
+
+  padding: 15px;
+
+  background: #ff9800;
+
+  color: white;
+
+  font-size: 18px;
+
+  border: none;
+
+  border-radius: 8px;
+
+  cursor: pointer;
+
+  margin-top: 20px;
+}
+
+#overlay {
+  position: fixed;
+
+  top: 0;
+
+  left: 0;
+
+  width: 100%;
+
+  height: 100%;
+
+  background: rgba(0, 0, 0, 0.5);
+
+  display: none;
+
+  z-index: 999;
+}
+
+#overlay.active {
+  display: block;
+}
+
+.cart-empty {
+  text-align: center;
+  color: #999;
+  margin-top: 40px;
+}
+
+.qty-control {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.qty-control button {
+  padding: 5px 10px;
+  border: none;
+  background: #ff9800;
+  color: white;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.remove-btn {
+  background: #e53935 !important;
+  margin-left: 8px !important;
+}
+
+/*==========================
+VOUCHER
+===========================*/
+
+.voucher-box {
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #ddd;
+}
+
+.voucher-box label {
+  display: block;
+  font-weight: 600;
+  color: #4e342e;
+  margin-bottom: 8px;
+}
+
+.voucher-input-row {
+  display: flex;
+  gap: 8px;
+}
+
+.voucher-input-row input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+  text-transform: uppercase;
+}
+
+.voucher-input-row button {
+  padding: 10px 16px;
+  background: #6d4c41;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.voucher-input-row button:hover {
+  background: #4e342e;
+}
+
+.voucher-applied-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #e8f5e9;
+  color: #2e7d32;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.voucher-applied-box i {
+  margin-right: 5px;
+}
+
+.remove-voucher {
+  background: none;
+  border: none;
+  color: #e53935;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+/*==========================
+TRẠNG THÁI ĐƠN HÀNG (badge dùng chung)
+===========================*/
+.order-status.pending {
+  background: #fff3e0;
+  color: #e65100;
+}
+.order-status.confirmed {
+  background: #e3f2fd;
+  color: #1565c0;
+}
+.order-status.preparing {
+  background: #fff8e1;
+  color: #f57f17;
+}
+.order-status.delivering {
+  background: #ede7f6;
+  color: #5e35b1;
+}
+.order-status.completed {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+.order-status.cancelled {
+  background: #ffebee;
+  color: #c62828;
+}
+.order-track-link {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: #6d4c41;
+  text-decoration: none;
+}
+.order-track-link:hover {
+  text-decoration: underline;
+}
+
+.voucher-msg {
+  margin-top: 8px;
+  font-size: 13px;
+  min-height: 16px;
+}
+
+.voucher-msg.error {
+  color: #e53935;
+}
+
+.voucher-msg.success {
+  color: #2e7d32;
+}
+
+/*==========================
+TỔNG TIỀN GIỎ HÀNG
+===========================*/
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  font-size: 15px;
+  color: #555;
+}
+
+.total-row {
+  font-size: 20px;
+  font-weight: bold;
+  color: #4e342e;
+  border-top: 1px solid #ddd;
+  margin-top: 8px;
+  padding-top: 12px;
+}
+
+/*==========================
+TRANG THANH TOÁN
+===========================*/
+
+.checkout-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 150px 20px 80px;
+}
+
+.checkout-page h1 {
+  text-align: center;
+  color: #4e342e;
+  margin-bottom: 40px;
+  font-size: 36px;
+}
+
+.checkout-wrapper {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 30px;
+  align-items: start;
+}
+
+.checkout-form,
+.checkout-summary {
+  background: white;
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.checkout-form h3,
+.checkout-summary h3 {
+  color: #4e342e;
+  margin-bottom: 20px;
+  margin-top: 10px;
+}
+
+.checkout-form h3:first-child {
+  margin-top: 0;
+}
+
+.checkout-form label {
+  display: block;
+  margin: 12px 0 6px;
+  font-weight: 600;
+  color: #5d4037;
+  font-size: 14px;
+}
+
+.checkout-form input[type="text"],
+.checkout-form textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  resize: vertical;
+}
+
+.payment-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding: 10px;
+  border: 1px solid #eee;
+  border-radius: 8px;
+}
+
+.payment-option input {
+  width: auto;
+}
+
+.payment-option label {
+  margin: 0;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.checkout-form button.checkout {
+  margin-top: 25px;
+}
+
+.checkout-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+  color: #555;
+}
+
+.back-link {
+  display: block;
+  text-align: center;
+  margin-top: 20px;
+  color: #6d4c41;
+  text-decoration: none;
+}
+
+.success-box {
+  max-width: 500px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 15px;
+  padding: 50px 40px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.success-box i {
+  font-size: 60px;
+  color: #4caf50;
+  margin-bottom: 20px;
+}
+
+.success-box h2 {
+  color: #4e342e;
+  margin-bottom: 20px;
+}
+
+.success-box p {
+  margin-bottom: 10px;
+  color: #555;
+}
+
+.success-box .checkout {
+  display: inline-block;
+  text-decoration: none;
+  margin-top: 20px;
+  width: auto;
+  padding: 14px 30px;
+}
+
+@media (max-width: 900px) {
+  .checkout-wrapper {
+    grid-template-columns: 1fr;
+  }
+}
+
+/*==========================================================
+TRANG THEO DÕI TRẠNG THÁI ĐƠN HÀNG (order-status.html)
+===========================================================*/
+.tracking-page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 150px 20px 80px;
+}
+
+.tracking-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 36px 30px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.tracking-card h1 {
+  color: #3e2723;
+  font-size: 26px;
+  margin-bottom: 6px;
+  text-align: center;
+}
+
+.tracking-sub {
+  text-align: center;
+  color: #8a7568;
+  font-size: 14px;
+  margin-bottom: 34px;
+}
+
+.tracking-code {
+  text-align: center;
+  font-family: "Space Mono", monospace;
+  font-size: 20px;
+  font-weight: 700;
+  color: #6d4c41;
+  letter-spacing: 2px;
+  margin-bottom: 30px;
+}
+
+/* Stepper ngang */
+.status-stepper {
+  display: flex;
+  align-items: flex-start;
+  margin: 0 0 36px;
+}
+
+.status-step {
+  flex: 1;
+  text-align: center;
+  position: relative;
+}
+
+.status-step .dot {
+  width: 34px;
+  height: 34px;
+  margin: 0 auto 10px;
+  border-radius: 50%;
+  background: #eee;
+  color: #999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 700;
+  position: relative;
+  z-index: 2;
+  transition: 0.3s;
+}
+
+.status-step .line {
+  position: absolute;
+  top: 17px;
+  left: -50%;
+  width: 100%;
+  height: 3px;
+  background: #eee;
+  z-index: 1;
+}
+
+.status-step:first-child .line {
+  display: none;
+}
+
+.status-step .label {
+  font-size: 12px;
+  color: #999;
+  font-weight: 600;
+}
+
+.status-step.done .dot {
+  background: #4caf50;
+  color: #fff;
+}
+.status-step.done .line {
+  background: #4caf50;
+}
+.status-step.done .label {
+  color: #2e7d32;
+}
+
+.status-step.current .dot {
+  background: #d7a86e;
+  color: #3e2723;
+  box-shadow: 0 0 0 5px rgba(215, 168, 110, 0.3);
+}
+.status-step.current .label {
+  color: #3e2723;
+}
+
+.status-stepper.cancelled .status-step .dot {
+  background: #ffcdd2;
+  color: #c62828;
+}
+.status-stepper.cancelled .status-step .line {
+  background: #ffcdd2;
+}
+
+.tracking-info {
+  border-top: 1px solid #eee;
+  padding-top: 20px;
+}
+
+.tracking-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  font-size: 14px;
+  border-bottom: 1px dashed #eee;
+}
+.tracking-row span:first-child {
+  color: #8a7568;
+}
+.tracking-row b {
+  color: #3e2723;
+}
+
+.tracking-items {
+  margin: 16px 0;
+}
+.tracking-items .checkout-item {
+  border-bottom: none;
+  padding: 4px 0;
+}
+
+.tracking-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 26px;
+  flex-wrap: wrap;
+}
+.tracking-actions a,
+.tracking-actions button {
+  flex: 1;
+  min-width: 160px;
+  text-align: center;
+  text-decoration: none;
+  padding: 13px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+}
+.tracking-actions .btn-primary {
+  background: #3e2723;
+  color: #fff;
+}
+.tracking-actions .btn-primary:hover {
+  background: #2b1b12;
+}
+.tracking-actions .btn-outline {
+  background: #fff;
+  color: #3e2723;
+  border: 1px solid #d7a86e;
+}
+.tracking-actions .btn-outline:hover {
+  background: #fdf3e7;
+}
+
+.tracking-live {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #4caf50;
+  margin-bottom: 8px;
+}
+.tracking-live .live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4caf50;
+  animation: livePulse 1.4s infinite;
+}
+@keyframes livePulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@media (max-width: 560px) {
+  .status-step .label {
+    font-size: 10px;
+  }
+  .tracking-card {
+    padding: 26px 16px;
+  }
+}
+
+/*==========================================================
+TRANG QUẢN TRỊ (admin.html)
+===========================================================*/
+.admin-login-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fffaf5;
+}
+
+.admin-login-box {
+  background: #fff;
+  padding: 40px 36px;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  width: 360px;
+  max-width: 90vw;
+  text-align: center;
+}
+.admin-login-box .logo {
+  color: #3e2723;
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.admin-login-box p {
+  color: #8a7568;
+  font-size: 13px;
+  margin-bottom: 22px;
+}
+.admin-login-box input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+.admin-login-box button {
+  width: 100%;
+  padding: 12px;
+  background: #3e2723;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+.admin-login-box button:hover {
+  background: #2b1b12;
+}
+.admin-login-error {
+  color: #e53935;
+  font-size: 13px;
+  min-height: 18px;
+  margin-top: 4px;
+}
+
+.admin-shell {
+  display: flex;
+  min-height: 100vh;
+  background: #f6f1ea;
+}
+
+.admin-sidebar {
+  width: 230px;
+  flex-shrink: 0;
+  background: #3e2723;
+  color: #fff;
+  padding: 24px 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+.admin-sidebar .logo {
+  font-size: 19px;
+  font-weight: 700;
+  padding: 0 24px 24px;
+}
+.admin-nav a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 24px;
+  color: #d8c6b3;
+  text-decoration: none;
+  font-size: 14px;
+  cursor: pointer;
+  border-left: 3px solid transparent;
+}
+.admin-nav a:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+.admin-nav a.active {
+  background: rgba(215, 168, 110, 0.15);
+  color: #fff;
+  border-left-color: #d7a86e;
+}
+.admin-nav .divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 12px 24px;
+}
+.admin-logout {
+  margin-top: auto;
+}
+
+.admin-main {
+  flex: 1;
+  padding: 30px 36px 60px;
+  max-width: calc(100vw - 230px);
+}
+.admin-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 26px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.admin-topbar h1 {
+  color: #3e2723;
+  font-size: 24px;
+}
+.admin-topbar .sub {
+  color: #8a7568;
+  font-size: 13px;
+  margin-top: 2px;
+}
+
+.admin-panel {
+  display: none;
+}
+.admin-panel.active {
+  display: block;
+}
+
+/* Stat cards */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 18px;
+  margin-bottom: 28px;
+}
+.stat-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 20px 22px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+.stat-card .stat-label {
+  font-size: 13px;
+  color: #8a7568;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.stat-card .stat-value {
+  font-size: 26px;
+  font-weight: 700;
+  color: #3e2723;
+}
+.stat-card .stat-note {
+  font-size: 12px;
+  margin-top: 6px;
+  color: #4caf50;
+}
+.stat-card .stat-note.neg {
+  color: #e53935;
+}
+
+/* Filter bar */
+.admin-filters {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  background: #fff;
+  padding: 14px 18px;
+  border-radius: 12px;
+  margin-bottom: 22px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+}
+.admin-filters label {
+  font-size: 13px;
+  color: #6d4c41;
+  font-weight: 600;
+}
+.admin-filters select,
+.admin-filters input {
+  padding: 8px 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 13px;
+}
+.admin-filters button {
+  padding: 8px 16px;
+  background: #d7a86e;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  color: #3e2723;
+  cursor: pointer;
+}
+.admin-filters button:hover {
+  background: #c99a5f;
+}
+
+/* Card containers */
+.admin-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 22px 24px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  margin-bottom: 24px;
+}
+.admin-card h3 {
+  color: #3e2723;
+  font-size: 16px;
+  margin-bottom: 16px;
+}
+
+.admin-grid-2 {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 22px;
+}
+@media (max-width: 900px) {
+  .admin-grid-2 {
+    grid-template-columns: 1fr;
+  }
+  .admin-main {
+    max-width: 100vw;
+  }
+}
+
+/* Bar chart (CSS thuần) */
+.bar-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  height: 200px;
+  padding-top: 10px;
+}
+.bar-chart .bar-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+}
+.bar-chart .bar {
+  width: 100%;
+  max-width: 34px;
+  background: linear-gradient(180deg, #d7a86e, #b9834a);
+  border-radius: 6px 6px 0 0;
+  min-height: 3px;
+  transition: height 0.4s ease;
+  position: relative;
+}
+.bar-chart .bar-val {
+  font-size: 10px;
+  color: #6d4c41;
+  margin-bottom: 4px;
+  white-space: nowrap;
+}
+.bar-chart .bar-label {
+  font-size: 11px;
+  color: #999;
+  margin-top: 8px;
+  text-align: center;
+}
+
+/* Progress bars (top sản phẩm) */
+.rank-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  font-size: 13px;
+}
+.rank-row .rank-name {
+  width: 130px;
+  flex-shrink: 0;
+  color: #3e2723;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rank-row .rank-bar-wrap {
+  flex: 1;
+  background: #f1e9df;
+  border-radius: 6px;
+  height: 10px;
+  overflow: hidden;
+}
+.rank-row .rank-bar {
+  height: 100%;
+  background: #6d4c41;
+  border-radius: 6px;
+}
+.rank-row .rank-count {
+  width: 60px;
+  text-align: right;
+  color: #8a7568;
+  flex-shrink: 0;
+}
+
+/* Orders table */
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.admin-table th {
+  text-align: left;
+  padding: 10px 12px;
+  color: #8a7568;
+  border-bottom: 2px solid #f1e9df;
+  white-space: nowrap;
+}
+.admin-table td {
+  padding: 12px;
+  border-bottom: 1px solid #f4efe9;
+  vertical-align: top;
+}
+.admin-table tr:hover td {
+  background: #fdf9f4;
+}
+.admin-table select.status-select {
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  font-family: inherit;
+  font-size: 12px;
+}
+.admin-items-cell {
+  max-width: 220px;
+  font-size: 12px;
+  color: #666;
+}
+.admin-empty {
+  text-align: center;
+  color: #999;
+  padding: 40px 0;
+}

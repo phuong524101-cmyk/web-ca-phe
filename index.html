@@ -1,0 +1,1702 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Coffee House</title>
+
+    <link rel="stylesheet" href="style.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Poppins", sans-serif;
+        margin: 0;
+        color: #2b1b12;
+        background: #fffaf5;
+      }
+
+      /* HEADER */
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 14px;
+        padding: 16px 40px;
+        background: #3e2723;
+        color: #fff;
+        position: sticky;
+        top: 0;
+        z-index: 50;
+      }
+      .logo {
+        font-size: 22px;
+        font-weight: 700;
+      }
+      header nav {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+      header nav a {
+        color: #fff;
+        text-decoration: none;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        cursor: pointer;
+      }
+      header nav a:hover {
+        color: #d7a86e;
+      }
+      header nav a.register {
+        background: #d7a86e;
+        color: #3e2723;
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-weight: 600;
+      }
+      header nav a.cart {
+        position: relative;
+        font-size: 18px;
+      }
+      header nav a.cart span {
+        position: absolute;
+        top: -8px;
+        right: -10px;
+        background: #e53935;
+        color: #fff;
+        font-size: 11px;
+        border-radius: 50%;
+        width: 18px;
+        height: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .auth-area {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+      .account-menu {
+        position: relative;
+      }
+      .account-dropdown {
+        display: none;
+        position: absolute;
+        top: 34px;
+        right: 0;
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+        min-width: 180px;
+        overflow: hidden;
+        z-index: 60;
+      }
+      .account-dropdown.show {
+        display: block;
+      }
+      .account-dropdown a {
+        display: block;
+        padding: 12px 16px;
+        color: #3e2723;
+        text-decoration: none;
+        font-size: 14px;
+      }
+      .account-dropdown a:hover {
+        background: #fdf3e7;
+      }
+
+      /* SEARCH */
+      .search-box {
+        display: flex;
+        align-items: center;
+        background: #fff;
+        border-radius: 20px;
+        padding: 6px 14px;
+        gap: 8px;
+      }
+      .search-box input {
+        border: none;
+        outline: none;
+        font-family: inherit;
+        font-size: 14px;
+        width: 160px;
+      }
+      .search-box i {
+        color: #3e2723;
+      }
+
+      /* BANNER */
+      .banner {
+        background:
+          linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+          url("https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=1400")
+            center/cover;
+        color: #fff;
+        text-align: center;
+        padding: 100px 20px;
+      }
+      .banner h1 {
+        font-size: 38px;
+        margin-bottom: 14px;
+      }
+      .banner p {
+        margin-bottom: 22px;
+      }
+      .banner button,
+      .card button,
+      .checkout-form button {
+        background: #d7a86e;
+        border: none;
+        padding: 12px 26px;
+        border-radius: 24px;
+        font-weight: 600;
+        cursor: pointer;
+        font-family: inherit;
+      }
+
+      /* SECTIONS */
+      section.product,
+      section.menu {
+        padding: 60px 40px;
+      }
+      section h2 {
+        text-align: center;
+        margin-bottom: 34px;
+        font-size: 28px;
+      }
+      .list,
+      .menu-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 24px;
+      }
+      .card {
+        background: #fff;
+        border-radius: 14px;
+        text-align: center;
+        padding: 18px;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+        transition: 0.2s;
+      }
+      .card:hover {
+        transform: translateY(-6px);
+      }
+      .card img {
+        width: 100%;
+        height: 160px;
+        object-fit: cover;
+        border-radius: 10px;
+      }
+      .card h3 {
+        margin: 14px 0 4px;
+      }
+      .card p {
+        color: #7a5c45;
+        margin-bottom: 12px;
+        font-weight: 600;
+      }
+
+      .menu-category {
+        margin-bottom: 40px;
+      }
+      .menu-category h3 {
+        border-left: 4px solid #d7a86e;
+        padding-left: 12px;
+        margin-bottom: 18px;
+        font-size: 20px;
+      }
+
+      /* FOOTER */
+      footer {
+        background: #3e2723;
+        color: #fff;
+        text-align: center;
+        padding: 40px 20px;
+      }
+      footer h2 {
+        margin-bottom: 10px;
+      }
+      footer p {
+        margin: 4px 0;
+        opacity: 0.85;
+      }
+
+      /* OVERLAY */
+      #overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 90;
+      }
+      #overlay.active {
+        display: block;
+      }
+
+      /* SIDE PANELS (cart / order history) */
+      .cart-panel,
+      .side-panel {
+        position: fixed;
+        top: 0;
+        right: -400px;
+        width: 360px;
+        max-width: 90vw;
+        height: 100%;
+        background: #fff;
+        z-index: 100;
+        transition: right 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        box-shadow: -4px 0 20px rgba(0, 0, 0, 0.15);
+      }
+      .cart-panel.active,
+      .side-panel.active {
+        right: 0;
+      }
+      .cart-header,
+      .side-panel-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 20px;
+        border-bottom: 1px solid #eee;
+      }
+      .cart-header button,
+      .side-panel-header button {
+        background: none;
+        border: none;
+        font-size: 18px;
+        cursor: pointer;
+      }
+      #cartItems,
+      #orderHistoryList {
+        flex: 1;
+        overflow-y: auto;
+        padding: 10px 20px;
+      }
+      .cart-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 0;
+        border-bottom: 1px solid #f0f0f0;
+      }
+      .cart-item button {
+        border: 1px solid #ccc;
+        background: #fff;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        cursor: pointer;
+      }
+      .cart-footer {
+        padding: 18px 20px;
+        border-top: 1px solid #eee;
+      }
+      .cart-footer h3 {
+        margin: 0 0 6px;
+        font-size: 14px;
+        color: #777;
+      }
+      .cart-footer h2 {
+        margin: 0 0 14px;
+      }
+      .btn-checkout {
+        width: 100%;
+        background: #3e2723;
+        color: #fff;
+        border: none;
+        padding: 14px;
+        border-radius: 10px;
+        font-weight: 600;
+        font-family: inherit;
+        cursor: pointer;
+        font-size: 15px;
+      }
+      .btn-checkout:hover {
+        background: #2b1b12;
+      }
+
+      .empty-msg {
+        text-align: center;
+        color: #999;
+        margin-top: 40px;
+      }
+
+      /* ORDER HISTORY */
+      .order-card {
+        border: 1px solid #eee;
+        border-radius: 10px;
+        padding: 14px;
+        margin-bottom: 14px;
+      }
+      .order-top {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 6px;
+      }
+      .order-status {
+        background: #fff3e0;
+        color: #e65100;
+        font-size: 12px;
+        padding: 2px 10px;
+        border-radius: 12px;
+      }
+      .order-status.confirmed {
+        background: #e8f5e9;
+        color: #2e7d32;
+      }
+      .order-date {
+        font-size: 12px;
+        color: #999;
+        margin: 4px 0;
+      }
+      .order-items {
+        font-size: 14px;
+        margin: 6px 0;
+      }
+      .order-total {
+        font-weight: 700;
+      }
+
+      /* CHECKOUT MODAL */
+      .checkout-modal {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(0.95);
+        width: 420px;
+        max-width: 92vw;
+        max-height: 88vh;
+        overflow-y: auto;
+        background: #fff;
+        border-radius: 16px;
+        z-index: 110;
+        display: none;
+        padding: 24px 26px;
+      }
+      .checkout-modal.active {
+        display: block;
+      }
+      .checkout-modal h2 {
+        margin-top: 0;
+      }
+      .checkout-items {
+        margin: 16px 0;
+        border-top: 1px solid #eee;
+        border-bottom: 1px solid #eee;
+        padding: 10px 0;
+      }
+      .checkout-item {
+        display: flex;
+        justify-content: space-between;
+        font-size: 14px;
+        padding: 4px 0;
+      }
+      .checkout-total {
+        display: flex;
+        justify-content: space-between;
+        font-weight: 700;
+        font-size: 16px;
+        margin: 10px 0 20px;
+      }
+      .checkout-form label {
+        display: block;
+        font-size: 13px;
+        margin: 12px 0 4px;
+        font-weight: 600;
+      }
+      .checkout-form input,
+      .checkout-form textarea {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 14px;
+      }
+      .payment-options {
+        display: flex;
+        gap: 16px;
+        margin-top: 8px;
+        font-size: 14px;
+      }
+      .checkout-form button {
+        width: 100%;
+        margin-top: 20px;
+      }
+
+      /* VOUCHER */
+      .voucher-box {
+        margin: 16px 0;
+        padding-bottom: 14px;
+        border-bottom: 1px solid #eee;
+      }
+      .voucher-box label {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 6px;
+        color: #3e2723;
+      }
+      .voucher-input-row {
+        display: flex;
+        gap: 8px;
+      }
+      .voucher-input-row input {
+        flex: 1;
+        padding: 10px 12px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 14px;
+        text-transform: uppercase;
+      }
+      .voucher-input-row button {
+        padding: 10px 16px;
+        background: #3e2723;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .voucher-input-row button:hover {
+        background: #2b1b12;
+      }
+      .voucher-applied-box {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #fdf3e7;
+        color: #8a5a1f;
+        padding: 10px 14px;
+        border-radius: 8px;
+        font-size: 14px;
+      }
+      .remove-voucher {
+        background: none;
+        border: none;
+        color: #e53935;
+        text-decoration: underline;
+        cursor: pointer;
+        font-size: 13px;
+      }
+      .voucher-msg {
+        margin-top: 8px;
+        font-size: 13px;
+        min-height: 16px;
+      }
+      .voucher-msg.error {
+        color: #e53935;
+      }
+      .voucher-msg.success {
+        color: #2e7d32;
+      }
+      .summary-row {
+        display: flex;
+        justify-content: space-between;
+        font-size: 14px;
+        color: #666;
+        padding: 3px 0;
+      }
+
+      /* CHUYỂN KHOẢN */
+      .bank-transfer-box {
+        margin-top: 14px;
+        padding: 16px;
+        background: #fdf9f4;
+        border: 1px solid #eee;
+        border-radius: 12px;
+        display: flex;
+        gap: 16px;
+        align-items: flex-start;
+      }
+      .bank-qr {
+        width: 140px;
+        height: 140px;
+        border-radius: 8px;
+        border: 1px solid #ddd;
+        background: #fff;
+        flex-shrink: 0;
+      }
+      .bank-info {
+        flex: 1;
+        font-size: 13px;
+        color: #3e2723;
+        line-height: 1.6;
+      }
+      .bank-info p {
+        margin-bottom: 4px;
+      }
+      .bank-note {
+        margin-top: 8px;
+        color: #999;
+        font-size: 12px;
+      }
+      .copy-btn {
+        margin-left: 6px;
+        padding: 2px 8px;
+        font-size: 11px;
+        background: #d7a86e;
+        color: #3e2723;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+      .copy-btn:hover {
+        background: #c99a5f;
+      }
+      @media (max-width: 480px) {
+        .bank-transfer-box {
+          flex-direction: column;
+          align-items: center;
+        }
+      }
+
+      /* TOAST */
+      #toast {
+        position: fixed;
+        bottom: -60px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #2e7d32;
+        color: #fff;
+        padding: 14px 24px;
+        border-radius: 10px;
+        z-index: 200;
+        transition: bottom 0.3s ease;
+        font-size: 14px;
+      }
+      #toast.show {
+        bottom: 30px;
+      }
+
+      /* ================== CHI TIẾT SẢN PHẨM ================== */
+      .detail-modal {
+        width: 640px;
+        max-width: 94vw;
+      }
+      .detail-close {
+        position: absolute;
+        top: 16px;
+        right: 18px;
+        background: none;
+        border: none;
+        font-size: 20px;
+        cursor: pointer;
+        color: #3e2723;
+      }
+      .detail-content {
+        display: flex;
+        gap: 24px;
+        flex-wrap: wrap;
+      }
+      .detail-img {
+        width: 260px;
+        height: 260px;
+        object-fit: cover;
+        border-radius: 14px;
+        flex-shrink: 0;
+      }
+      .detail-info {
+        flex: 1;
+        min-width: 220px;
+      }
+      .detail-info h2 {
+        margin-bottom: 6px;
+        color: #3e2723;
+      }
+      .detail-price {
+        font-size: 24px;
+        color: #d7534a;
+        font-weight: 700;
+        margin: 10px 0;
+      }
+      .detail-desc {
+        color: #666;
+        margin-bottom: 16px;
+        line-height: 1.6;
+        font-size: 14px;
+      }
+      .rating-summary {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 4px;
+      }
+      .stars {
+        color: #ffb300;
+        letter-spacing: 2px;
+      }
+      .qty-selector {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 18px;
+      }
+      .qty-selector button {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        border: 1px solid #ccc;
+        background: #fff;
+        cursor: pointer;
+        font-size: 16px;
+        line-height: 1;
+      }
+      .qty-selector span {
+        min-width: 20px;
+        text-align: center;
+        font-weight: 600;
+        font-size: 16px;
+      }
+      .reviews-section {
+        margin-top: 24px;
+        border-top: 1px solid #eee;
+        padding-top: 18px;
+      }
+      .reviews-section h3 {
+        margin-bottom: 12px;
+        color: #3e2723;
+        font-size: 17px;
+      }
+      .review-item {
+        padding: 12px 0;
+        border-bottom: 1px solid #f2f2f2;
+      }
+      .review-top {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 2px;
+      }
+      .review-name {
+        font-weight: 600;
+        color: #4e342e;
+        font-size: 14px;
+      }
+      .review-date {
+        font-size: 12px;
+        color: #999;
+      }
+      .review-comment {
+        color: #555;
+        font-size: 14px;
+        margin-top: 4px;
+      }
+      .review-form {
+        margin-top: 18px;
+        padding-top: 16px;
+        border-top: 1px dashed #ddd;
+      }
+      .review-form label {
+        display: block;
+        font-weight: 600;
+        font-size: 13px;
+        color: #5d4037;
+        margin-bottom: 6px;
+      }
+      .review-form input,
+      .review-form textarea {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 14px;
+        margin-top: 10px;
+      }
+      #starInput {
+        margin-bottom: 4px;
+      }
+      .star-input {
+        font-size: 24px;
+        cursor: pointer;
+        color: #ddd;
+        transition: 0.15s;
+      }
+      .star-input.active {
+        color: #ffb300;
+      }
+      .review-form button {
+        margin-top: 14px;
+        background: #3e2723;
+        color: #fff;
+        border: none;
+        padding: 10px 22px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        width: auto;
+      }
+      .review-form button:hover {
+        background: #2b1b12;
+      }
+
+      /* ================== ĐẶT BÀN — thiết kế "vé đặt bàn" ================== */
+      .rsv-modal {
+        width: 440px;
+        max-width: 92vw;
+        padding: 0;
+        background: #fdf8f2;
+        overflow-x: hidden;
+      }
+      .rsv-modal .detail-close {
+        z-index: 5;
+        color: #fff;
+        opacity: 0.85;
+      }
+      .rsv-modal .detail-close:hover {
+        opacity: 1;
+      }
+
+      .rsv-view {
+        padding: 30px 32px 32px;
+      }
+
+      /* -- Đầu vé -- */
+      .rsv-header {
+        background: #3e2723;
+        margin: 0 0 0;
+        padding: 30px 32px 22px;
+        color: #fdf8f2;
+        position: relative;
+        border-radius: 16px 16px 0 0;
+        background-image: radial-gradient(
+          circle at 18px 14px,
+          rgba(215, 168, 110, 0.18) 0,
+          transparent 55%
+        );
+      }
+      .rsv-eyebrow {
+        font-family: "Space Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 2.5px;
+        color: #d7a86e;
+        text-transform: uppercase;
+      }
+      .rsv-title {
+        font-size: 26px;
+        font-weight: 700;
+        margin: 10px 0 4px;
+        color: #fff;
+      }
+      .rsv-sub {
+        font-size: 13px;
+        color: #cbb9ad;
+      }
+
+      /* -- Đường xé vé -- */
+      .rsv-perforation {
+        position: relative;
+        height: 0;
+        border-top: 2px dashed #d8c6a9;
+        margin: 0 0 26px;
+      }
+      .rsv-perforation::before,
+      .rsv-perforation::after {
+        content: "";
+        position: absolute;
+        top: -11px;
+        width: 22px;
+        height: 22px;
+        background: rgba(0, 0, 0, 0.5); /* trùng màu overlay phía sau modal */
+        border-radius: 50%;
+      }
+      .rsv-perforation::before {
+        left: -33px;
+      }
+      .rsv-perforation::after {
+        right: -33px;
+      }
+
+      /* -- Form -- */
+      .rsv-form .rsv-field {
+        margin-bottom: 18px;
+      }
+      .rsv-form .rsv-row {
+        display: flex;
+        gap: 16px;
+      }
+      .rsv-form .rsv-row .rsv-field {
+        flex: 1;
+      }
+      .rsv-form label {
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.4px;
+        text-transform: uppercase;
+        color: #a1887f;
+        margin-bottom: 8px;
+      }
+      .rsv-optional {
+        text-transform: none;
+        font-weight: 400;
+        color: #c2b3a9;
+      }
+      .rsv-form input[type="text"],
+      .rsv-form input[type="tel"],
+      .rsv-form input[type="date"],
+      .rsv-form input[type="time"],
+      .rsv-form textarea {
+        width: 100%;
+        border: none;
+        border-bottom: 2px solid #e4d6c3;
+        background: transparent;
+        padding: 6px 2px 10px;
+        font-family: "Poppins", sans-serif;
+        font-size: 15px;
+        color: #3e2723;
+        border-radius: 0;
+        transition: border-color 0.2s;
+      }
+      .rsv-form textarea {
+        resize: vertical;
+        border: 2px solid #e4d6c3;
+        border-radius: 10px;
+        padding: 10px 12px;
+      }
+      .rsv-form input:focus,
+      .rsv-form textarea:focus {
+        outline: none;
+        border-color: #d7a86e;
+      }
+      .rsv-form input::placeholder,
+      .rsv-form textarea::placeholder {
+        color: #cabbae;
+      }
+
+      /* -- Chọn số khách kiểu "pill" -- */
+      .rsv-guests {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .rsv-guest-pill {
+        border: 2px solid #e4d6c3;
+        background: #fff;
+        color: #6d4c41;
+        padding: 8px 0;
+        width: 46px;
+        border-radius: 20px;
+        font-family: "Space Mono", monospace;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.18s;
+      }
+      .rsv-guest-pill:hover {
+        border-color: #d7a86e;
+      }
+      .rsv-guest-pill.active {
+        background: #3e2723;
+        border-color: #3e2723;
+        color: #fff;
+      }
+
+      .rsv-submit {
+        width: 100%;
+        margin-top: 6px;
+        background: #3e2723;
+        color: #fff;
+        border: none;
+        padding: 15px;
+        border-radius: 10px;
+        font-family: "Poppins", sans-serif;
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: 0.3px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        transition:
+          background 0.2s,
+          transform 0.15s;
+      }
+      .rsv-submit:hover {
+        background: #2b1b12;
+      }
+      .rsv-submit:active {
+        transform: scale(0.98);
+      }
+      .rsv-arrow {
+        transition: transform 0.2s;
+      }
+      .rsv-submit:hover .rsv-arrow {
+        transform: translateX(3px);
+      }
+
+      /* -- Vé xác nhận -- */
+      .rsv-ticket {
+        text-align: center;
+        padding-top: 40px;
+      }
+      .rsv-ticket-check {
+        width: 56px;
+        height: 56px;
+        margin: 0 auto 16px;
+        border-radius: 50%;
+        background: #e8f5e9;
+        color: #2e7d32;
+        font-size: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .rsv-ticket-title {
+        color: #3e2723;
+        font-size: 22px;
+        margin-bottom: 6px;
+      }
+      .rsv-ticket-sub {
+        color: #8a7568;
+        font-size: 13px;
+        margin-bottom: 24px;
+      }
+      .rsv-ticket-perforation {
+        position: relative;
+        height: 0;
+        border-top: 2px dashed #d8c6a9;
+        margin: 0 0 22px;
+      }
+      .rsv-ticket-perforation::before,
+      .rsv-ticket-perforation::after {
+        content: "";
+        position: absolute;
+        top: -11px;
+        width: 22px;
+        height: 22px;
+        background: rgba(0, 0, 0, 0.5);
+        border-radius: 50%;
+      }
+      .rsv-ticket-perforation::before {
+        left: -33px;
+      }
+      .rsv-ticket-perforation::after {
+        right: -33px;
+      }
+      .rsv-ticket-body {
+        text-align: left;
+        margin-bottom: 22px;
+      }
+      .rsv-ticket-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 9px 0;
+        border-bottom: 1px dotted #e4d6c3;
+        font-size: 14px;
+        color: #6d4c41;
+      }
+      .rsv-ticket-row b {
+        color: #3e2723;
+        font-weight: 600;
+        text-align: right;
+      }
+      .rsv-ticket-code {
+        background: #3e2723;
+        color: #fff;
+        border-radius: 12px;
+        padding: 16px;
+        margin-bottom: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .rsv-ticket-code span {
+        font-size: 11px;
+        letter-spacing: 2px;
+        color: #d7a86e;
+      }
+      .rsv-ticket-code b {
+        font-family: "Space Mono", monospace;
+        font-size: 22px;
+        letter-spacing: 4px;
+      }
+
+      .rsv-history-link {
+        display: block;
+        text-align: center;
+        margin-top: 14px;
+        color: #6d4c41;
+        text-decoration: none;
+        font-size: 13px;
+      }
+      .rsv-history-link:hover {
+        color: #3e2723;
+        text-decoration: underline;
+      }
+
+      #detailOverlay,
+      #rsvOverlay,
+      #rsvHistOverlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 105;
+      }
+      #detailOverlay.active,
+      #rsvOverlay.active,
+      #rsvHistOverlay.active {
+        display: block;
+      }
+
+      @media (max-width: 480px) {
+        .rsv-perforation::before,
+        .rsv-perforation::after,
+        .rsv-ticket-perforation::before,
+        .rsv-ticket-perforation::after {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- GIỎ HÀNG -->
+    <div id="cartPanel" class="cart-panel">
+      <div class="cart-header">
+        <h2>🛒 Giỏ hàng</h2>
+        <button onclick="closeCart()">✖</button>
+      </div>
+
+      <div id="cartItems"></div>
+
+      <div class="cart-footer">
+        <h3>Tổng tiền</h3>
+        <h2 id="totalPrice">0đ</h2>
+        <button class="btn-checkout" onclick="openCheckout()">
+          💳 Thanh toán
+        </button>
+      </div>
+    </div>
+
+    <!-- LỊCH SỬ ĐƠN HÀNG -->
+    <div id="orderHistoryPanel" class="side-panel">
+      <div class="side-panel-header">
+        <h2>📦 Lịch sử đơn hàng</h2>
+        <button onclick="closeOrderHistory()">✖</button>
+      </div>
+      <div id="orderHistoryList">
+        <p class="empty-msg">Bạn chưa có đơn hàng nào.</p>
+      </div>
+    </div>
+
+    <!-- LỊCH SỬ ĐẶT BÀN -->
+    <div id="reservationHistoryPanel" class="side-panel">
+      <div class="side-panel-header">
+        <h2>📖 Lịch sử đặt bàn</h2>
+        <button onclick="closeReservationHistory()">✖</button>
+      </div>
+      <div id="reservationHistoryList">
+        <p class="empty-msg">Bạn chưa đặt bàn nào.</p>
+      </div>
+    </div>
+    <div id="rsvHistOverlay" onclick="closeReservationHistory()"></div>
+
+    <!-- THANH TOÁN -->
+    <div id="checkoutModal" class="checkout-modal">
+      <h2>💳 Thanh toán</h2>
+
+      <div id="checkoutItems" class="checkout-items"></div>
+
+      <div class="voucher-box">
+        <label for="voucherInput">Mã giảm giá</label>
+        <div class="voucher-input-row" id="voucherInputRow">
+          <input
+            type="text"
+            id="voucherInput"
+            placeholder="Nhập mã voucher..."
+          />
+          <button type="button" onclick="applyVoucher()">Áp dụng</button>
+        </div>
+        <div
+          class="voucher-applied-box"
+          id="voucherAppliedBox"
+          style="display: none"
+        >
+          <span
+            ><i class="fa-solid fa-tag"></i> Đã áp dụng:
+            <b id="voucherAppliedCode"></b
+          ></span>
+          <button
+            type="button"
+            class="remove-voucher"
+            onclick="removeVoucher()"
+          >
+            Huỷ
+          </button>
+        </div>
+        <p class="voucher-msg" id="voucherMessage"></p>
+        <small style="color: #999; font-size: 12px">
+          Gợi ý: COFFEE10, COFFEE20 (đơn từ 100k), FREESHIP (đơn từ 50k)
+        </small>
+      </div>
+
+      <div class="summary-row">
+        <span>Tạm tính</span>
+        <span id="checkoutSubtotal">0đ</span>
+      </div>
+      <div class="summary-row" id="checkoutDiscountRow" style="display: none">
+        <span>Giảm giá</span>
+        <span id="checkoutDiscount">-0đ</span>
+      </div>
+      <div class="checkout-total">
+        <span>Tổng cộng</span>
+        <span id="checkoutTotal">0đ</span>
+      </div>
+
+      <form
+        id="checkoutForm"
+        class="checkout-form"
+        onsubmit="submitOrder(event)"
+      >
+        <label for="custName">Họ và tên</label>
+        <input type="text" id="custName" placeholder="Nguyễn Văn A" required />
+
+        <label for="custPhone">Số điện thoại</label>
+        <input type="tel" id="custPhone" placeholder="0912345678" required />
+
+        <label for="custAddress">Địa chỉ giao hàng</label>
+        <textarea
+          id="custAddress"
+          rows="2"
+          placeholder="Số nhà, đường, quận/huyện..."
+          required
+        ></textarea>
+
+        <label>Phương thức thanh toán</label>
+        <div class="payment-options">
+          <label
+            ><input
+              type="radio"
+              name="payment"
+              value="Tiền mặt"
+              checked
+              onchange="togglePaymentMethod()"
+            />
+            Tiền mặt</label
+          >
+          <label
+            ><input
+              type="radio"
+              name="payment"
+              value="Chuyển khoản"
+              onchange="togglePaymentMethod()"
+            />
+            Chuyển khoản</label
+          >
+        </div>
+
+        <div
+          id="bankTransferBox"
+          class="bank-transfer-box"
+          style="display: none"
+        >
+          <img id="bankQr" class="bank-qr" alt="Mã QR chuyển khoản" />
+          <div class="bank-info">
+            <p><b>Ngân hàng:</b> MB Bank (Ngân hàng Quân đội)</p>
+            <p>
+              <b>Số tài khoản:</b> <span id="bankAccountNo">0123456789</span>
+              <button
+                type="button"
+                class="copy-btn"
+                onclick="copyBankInfo('bankAccountNo')"
+              >
+                Sao chép
+              </button>
+            </p>
+            <p><b>Chủ tài khoản:</b> COFFEE HOUSE</p>
+            <p>
+              <b>Nội dung CK:</b> <span id="bankTransferContent"></span>
+              <button
+                type="button"
+                class="copy-btn"
+                onclick="copyBankInfo('bankTransferContent')"
+              >
+                Sao chép
+              </button>
+            </p>
+            <p class="bank-note">
+              Quét mã QR hoặc chuyển khoản đúng nội dung để đơn hàng được xác
+              nhận nhanh nhất.
+            </p>
+          </div>
+        </div>
+
+        <button type="submit">Xác nhận đặt hàng</button>
+      </form>
+    </div>
+
+    <!-- CHI TIẾT SẢN PHẨM -->
+    <div id="productDetailModal" class="checkout-modal detail-modal">
+      <button class="detail-close" onclick="closeProductDetail()">✖</button>
+
+      <div class="detail-content">
+        <img id="detailImg" class="detail-img" src="" alt="" />
+        <div class="detail-info">
+          <h2 id="detailName"></h2>
+          <div class="rating-summary">
+            <span class="stars" id="detailStars"></span>
+            <span
+              id="detailRatingText"
+              style="color: #999; font-size: 13px"
+            ></span>
+          </div>
+          <div class="detail-price" id="detailPrice"></div>
+          <p class="detail-desc" id="detailDesc"></p>
+
+          <div class="qty-selector">
+            <button type="button" onclick="changeDetailQty(-1)">−</button>
+            <span id="detailQty">1</span>
+            <button type="button" onclick="changeDetailQty(1)">+</button>
+          </div>
+
+          <button class="btn-checkout" onclick="addDetailToCart()">
+            🛒 Thêm vào giỏ
+          </button>
+        </div>
+      </div>
+
+      <div class="reviews-section">
+        <h3>⭐ Đánh giá sản phẩm</h3>
+        <div id="reviewsList"></div>
+
+        <form
+          class="review-form"
+          id="reviewForm"
+          onsubmit="submitReview(event)"
+        >
+          <label>Đánh giá của bạn</label>
+          <div id="starInput">
+            <span class="star-input" data-val="1">★</span>
+            <span class="star-input" data-val="2">★</span>
+            <span class="star-input" data-val="3">★</span>
+            <span class="star-input" data-val="4">★</span>
+            <span class="star-input" data-val="5">★</span>
+          </div>
+          <input
+            type="text"
+            id="reviewName"
+            placeholder="Tên của bạn"
+            required
+          />
+          <textarea
+            id="reviewComment"
+            rows="3"
+            placeholder="Nhận xét của bạn về sản phẩm..."
+            required
+          ></textarea>
+          <button type="submit">Gửi đánh giá</button>
+        </form>
+      </div>
+    </div>
+    <div id="detailOverlay" onclick="closeProductDetail()"></div>
+
+    <!-- ĐẶT BÀN -->
+    <div id="reservationModal" class="checkout-modal rsv-modal">
+      <button class="detail-close" onclick="closeReservation()">✖</button>
+
+      <!-- MẶT VÉ: FORM ĐẶT BÀN -->
+      <div id="rsvFormView">
+        <div class="rsv-header">
+          <span class="rsv-eyebrow">Coffee House · Reservation</span>
+          <h2 class="rsv-title">Đặt bàn của bạn</h2>
+          <p class="rsv-sub">Giữ chỗ trước, thưởng thức trọn vẹn.</p>
+        </div>
+
+        <div class="rsv-view" style="padding-top: 24px">
+          <div class="rsv-perforation"></div>
+
+          <form
+            class="rsv-form"
+            id="reservationForm"
+            onsubmit="submitReservation(event)"
+          >
+            <div class="rsv-field">
+              <label for="rsvName">Họ và tên</label>
+              <input
+                type="text"
+                id="rsvName"
+                placeholder="Nguyễn Văn A"
+                required
+              />
+            </div>
+
+            <div class="rsv-field">
+              <label for="rsvPhone">Số điện thoại</label>
+              <input
+                type="tel"
+                id="rsvPhone"
+                placeholder="0912 345 678"
+                required
+              />
+            </div>
+
+            <div class="rsv-row">
+              <div class="rsv-field">
+                <label for="rsvDate">Ngày</label>
+                <input type="date" id="rsvDate" required />
+              </div>
+              <div class="rsv-field">
+                <label for="rsvTime">Giờ</label>
+                <input type="time" id="rsvTime" required />
+              </div>
+            </div>
+
+            <div class="rsv-field">
+              <label>Số lượng khách</label>
+              <div class="rsv-guests" id="rsvGuestPicker">
+                <button type="button" class="rsv-guest-pill" data-val="1">
+                  1
+                </button>
+                <button
+                  type="button"
+                  class="rsv-guest-pill active"
+                  data-val="2"
+                >
+                  2
+                </button>
+                <button type="button" class="rsv-guest-pill" data-val="3">
+                  3
+                </button>
+                <button type="button" class="rsv-guest-pill" data-val="4">
+                  4
+                </button>
+                <button type="button" class="rsv-guest-pill" data-val="5">
+                  5
+                </button>
+                <button type="button" class="rsv-guest-pill" data-val="6+">
+                  6+
+                </button>
+              </div>
+              <input type="hidden" id="rsvGuests" value="2" />
+            </div>
+
+            <div class="rsv-field">
+              <label
+                >Ghi chú <span class="rsv-optional">(tuỳ chọn)</span></label
+              >
+              <textarea
+                id="rsvNote"
+                rows="2"
+                placeholder="Yêu cầu đặc biệt, chỗ ngồi, sinh nhật..."
+              ></textarea>
+            </div>
+
+            <button type="submit" class="rsv-submit">
+              Xác nhận đặt bàn <span class="rsv-arrow">→</span>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- MẶT VÉ: XÁC NHẬN -->
+      <div id="rsvTicketView" class="rsv-view rsv-ticket" style="display: none">
+        <div class="rsv-ticket-check">✓</div>
+        <h2 class="rsv-ticket-title">Đặt bàn thành công!</h2>
+        <p class="rsv-ticket-sub">
+          Vui lòng đến đúng giờ, chúng tôi luôn giữ bàn cho bạn.
+        </p>
+
+        <div class="rsv-ticket-perforation"></div>
+
+        <div class="rsv-ticket-body">
+          <div class="rsv-ticket-row">
+            <span>Khách hàng</span>
+            <b id="tkName"></b>
+          </div>
+          <div class="rsv-ticket-row">
+            <span>Số điện thoại</span>
+            <b id="tkPhone"></b>
+          </div>
+          <div class="rsv-ticket-row">
+            <span>Ngày · Giờ</span>
+            <b id="tkDateTime"></b>
+          </div>
+          <div class="rsv-ticket-row">
+            <span>Số khách</span>
+            <b id="tkGuests"></b>
+          </div>
+        </div>
+
+        <div class="rsv-ticket-code">
+          <span>MÃ ĐẶT BÀN</span>
+          <b id="tkCode"></b>
+        </div>
+
+        <button type="button" class="rsv-submit" onclick="closeReservation()">
+          Đóng
+        </button>
+        <a
+          href="#"
+          class="rsv-history-link"
+          onclick="
+            closeReservation();
+            openReservationHistory();
+            return false;
+          "
+        >
+          📖 Xem lịch sử đặt bàn
+        </a>
+      </div>
+    </div>
+    <div id="rsvOverlay" onclick="closeReservation()"></div>
+
+    <div id="overlay" onclick="closeAllPanels()"></div>
+    <div id="toast"></div>
+
+    <header>
+      <div class="logo">☕ Coffee House</div>
+
+      <nav>
+        <a href="#">Trang chủ</a>
+        <a href="#menu">☕ Menu đồ uống</a>
+        <a href="#">Khuyến mãi</a>
+        <a href="#">Liên hệ</a>
+
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Tìm kiếm sản phẩm..."
+            oninput="searchProduct()"
+          />
+        </div>
+
+        <a href="#" onclick="openReservation()">🍽️ Đặt bàn</a>
+        <a href="#" onclick="openReservationHistory()">📖 Lịch sử đặt bàn</a>
+
+        <a href="#" onclick="openOrderHistory()">📦 Lịch sử đơn hàng</a>
+
+        <div id="authArea" class="auth-area"></div>
+
+        <a href="#" class="cart" onclick="openCart()">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span id="cart-count">0</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- BANNER -->
+    <section class="banner">
+      <div class="content">
+        <h1>THƯỞNG THỨC<br />CÀ PHÊ NGUYÊN CHẤT</h1>
+        <p>Mang đến trải nghiệm cà phê chuẩn vị với nguyên liệu tuyển chọn.</p>
+        <button
+          onclick="
+            document
+              .getElementById('menu')
+              .scrollIntoView({ behavior: 'smooth' })
+          "
+        >
+          Mua ngay
+        </button>
+      </div>
+    </section>
+
+    <!-- SẢN PHẨM NỔI BẬT -->
+    <section class="product">
+      <h2>Sản phẩm nổi bật</h2>
+
+      <div class="list">
+        <div class="card" data-name="Espresso">
+          <img
+            src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=500"
+          />
+          <h3>Espresso</h3>
+          <p>35.000đ</p>
+          <button onclick="addCart('Espresso', 35000)">Thêm vào giỏ</button>
+        </div>
+
+        <div class="card" data-name="Cappuccino">
+          <img
+            src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=500"
+          />
+          <h3>Cappuccino</h3>
+          <p>55.000đ</p>
+          <button onclick="addCart('Cappuccino', 55000)">Thêm vào giỏ</button>
+        </div>
+
+        <div class="card" data-name="Latte">
+          <img
+            src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=500"
+          />
+          <h3>Latte</h3>
+          <p>60.000đ</p>
+          <button onclick="addCart('Latte', 60000)">Thêm vào giỏ</button>
+        </div>
+
+        <div class="card" data-name="Bạc xỉu">
+          <img
+            src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=500"
+          />
+          <h3>Bạc xỉu</h3>
+          <p>45.000đ</p>
+          <button onclick="addCart('Bạc xỉu', 45000)">Thêm vào giỏ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENU ĐỒ UỐNG ĐẦY ĐỦ -->
+    <section class="menu" id="menu">
+      <h2>☕ Menu đồ uống</h2>
+
+      <div class="menu-category">
+        <h3>Cà phê</h3>
+        <div class="menu-grid">
+          <div class="card" data-name="Espresso">
+            <img
+              src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=500"
+            />
+            <h3>Espresso</h3>
+            <p>35.000đ</p>
+            <button onclick="addCart('Espresso', 35000)">Thêm vào giỏ</button>
+          </div>
+          <div class="card" data-name="Americano">
+            <img
+              src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=500"
+            />
+            <h3>Americano</h3>
+            <p>40.000đ</p>
+            <button onclick="addCart('Americano', 40000)">Thêm vào giỏ</button>
+          </div>
+          <div class="card" data-name="Cappuccino">
+            <img
+              src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=500"
+            />
+            <h3>Cappuccino</h3>
+            <p>55.000đ</p>
+            <button onclick="addCart('Cappuccino', 55000)">Thêm vào giỏ</button>
+          </div>
+          <div class="card" data-name="Latte">
+            <img
+              src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=500"
+            />
+            <h3>Latte</h3>
+            <p>60.000đ</p>
+            <button onclick="addCart('Latte', 60000)">Thêm vào giỏ</button>
+          </div>
+          <div class="card" data-name="Bạc xỉu">
+            <img
+              src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=500"
+            />
+            <h3>Bạc xỉu</h3>
+            <p>45.000đ</p>
+            <button onclick="addCart('Bạc xỉu', 45000)">Thêm vào giỏ</button>
+          </div>
+          <div class="card" data-name="Mocha">
+            <img
+              src="https://images.unsplash.com/photo-1585494156145-1c60a4fe952b?w=500"
+            />
+            <h3>Mocha</h3>
+            <p>50.000đ</p>
+            <button onclick="addCart('Mocha', 50000)">Thêm vào giỏ</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-category">
+        <h3>Trà</h3>
+        <div class="menu-grid">
+          <div class="card" data-name="Trà đào cam sả">
+            <img
+              src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=500"
+            />
+            <h3>Trà đào cam sả</h3>
+            <p>45.000đ</p>
+            <button onclick="addCart('Trà đào cam sả', 45000)">
+              Thêm vào giỏ
+            </button>
+          </div>
+          <div class="card" data-name="Trà vải">
+            <img
+              src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=500"
+            />
+            <h3>Trà vải</h3>
+            <p>40.000đ</p>
+            <button onclick="addCart('Trà vải', 40000)">Thêm vào giỏ</button>
+          </div>
+          <div class="card" data-name="Trà sen vàng">
+            <img
+              src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=500"
+            />
+            <h3>Trà sen vàng</h3>
+            <p>42.000đ</p>
+            <button onclick="addCart('Trà sen vàng', 42000)">
+              Thêm vào giỏ
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-category">
+        <h3>Đá xay</h3>
+        <div class="menu-grid">
+          <div class="card" data-name="Chocolate đá xay">
+            <img
+              src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=500"
+            />
+            <h3>Chocolate đá xay</h3>
+            <p>55.000đ</p>
+            <button onclick="addCart('Chocolate đá xay', 55000)">
+              Thêm vào giỏ
+            </button>
+          </div>
+          <div class="card" data-name="Matcha đá xay">
+            <img
+              src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=500"
+            />
+            <h3>Matcha đá xay</h3>
+            <p>55.000đ</p>
+            <button onclick="addCart('Matcha đá xay', 55000)">
+              Thêm vào giỏ
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <h2>Coffee House</h2>
+      <p>📍 Hà Nội</p>
+      <p>📞 0123456789</p>
+      <p>Email: coffee@gmail.com</p>
+      <p>©2026 Coffee House</p>
+      <p style="margin-top: 16px">
+        <a href="adm.html" style="color: #d7a86e; font-size: 12px; text-decoration: none">
+          🔐 Quản trị viên
+        </a>
+      </p>
+    </footer>
+
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+    <script src="features.js"></script>
+  </body>
+</html>

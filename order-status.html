@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đang xử lý đơn hàng - Coffee House</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Poppins", sans-serif;
+        margin: 0;
+        color: #2b1b12;
+        background: #fffaf5;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        padding: 16px 40px;
+        background: #3e2723;
+      }
+      header a.logo {
+        color: #fff;
+        text-decoration: none;
+        font-size: 22px;
+        font-weight: 700;
+      }
+
+      .status-wrapper {
+        min-height: calc(100vh - 68px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 20px;
+      }
+      .status-box {
+        background: #fff;
+        width: 100%;
+        max-width: 480px;
+        padding: 40px 36px;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        text-align: center;
+      }
+
+      .spinner {
+        width: 60px;
+        height: 60px;
+        margin: 0 auto 24px;
+        border: 5px solid #f1e4d6;
+        border-top-color: #d7a86e;
+        border-radius: 50%;
+        animation: spin 0.9s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .status-icon-done {
+        width: 60px;
+        height: 60px;
+        margin: 0 auto 24px;
+        border-radius: 50%;
+        background: #e8f5e9;
+        color: #2e7d32;
+        font-size: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .status-title {
+        font-size: 20px;
+        font-weight: 700;
+        color: #3e2723;
+        margin-bottom: 8px;
+      }
+      .status-sub {
+        color: #999;
+        font-size: 14px;
+        margin-bottom: 24px;
+      }
+
+      .order-info {
+        text-align: left;
+        border-top: 1px solid #eee;
+        padding-top: 18px;
+        margin-top: 6px;
+      }
+      .order-info-row {
+        display: flex;
+        justify-content: space-between;
+        font-size: 14px;
+        padding: 6px 0;
+        color: #555;
+      }
+      .order-info-row b {
+        color: #3e2723;
+      }
+      .order-info-items {
+        font-size: 13px;
+        color: #777;
+        margin: 8px 0;
+        line-height: 1.6;
+      }
+
+      .status-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 26px;
+      }
+      .status-actions a {
+        flex: 1;
+        text-decoration: none;
+        text-align: center;
+        padding: 12px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .btn-primary {
+        background: #3e2723;
+        color: #fff;
+      }
+      .btn-primary:hover {
+        background: #2b1b12;
+      }
+      .btn-secondary {
+        background: #f1e4d6;
+        color: #3e2723;
+      }
+      .btn-secondary:hover {
+        background: #e8d5c0;
+      }
+
+      .not-found {
+        color: #999;
+        font-size: 14px;
+      }
+
+      /* HÓA ĐƠN */
+      .invoice-box {
+        text-align: left;
+        border-top: 1px dashed #ddd;
+        margin-top: 22px;
+        padding-top: 18px;
+      }
+      .invoice-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 14px;
+      }
+      .invoice-head h4 {
+        margin: 0 0 4px;
+        font-size: 15px;
+        color: #3e2723;
+      }
+      .invoice-head p {
+        margin: 2px 0;
+        font-size: 12px;
+        color: #999;
+      }
+      .invoice-head .invoice-no {
+        text-align: right;
+        font-size: 12px;
+        color: #999;
+      }
+      .invoice-head .invoice-no b {
+        display: block;
+        font-size: 14px;
+        color: #3e2723;
+      }
+
+      .invoice-customer {
+        font-size: 13px;
+        color: #555;
+        background: #fdf6ee;
+        border-radius: 8px;
+        padding: 10px 12px;
+        margin-bottom: 14px;
+      }
+      .invoice-customer div {
+        padding: 2px 0;
+      }
+      .invoice-customer b {
+        color: #3e2723;
+      }
+
+      table.invoice-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+        margin-bottom: 10px;
+      }
+      table.invoice-table th {
+        text-align: left;
+        color: #999;
+        font-weight: 600;
+        font-size: 11px;
+        text-transform: uppercase;
+        border-bottom: 1px solid #eee;
+        padding: 0 0 8px;
+      }
+      table.invoice-table th:not(:first-child),
+      table.invoice-table td:not(:first-child) {
+        text-align: right;
+      }
+      table.invoice-table td {
+        padding: 7px 0;
+        border-bottom: 1px solid #f4f4f4;
+        color: #444;
+      }
+      table.invoice-table td.item-name {
+        color: #2b1b12;
+        font-weight: 500;
+      }
+
+      .invoice-summary {
+        margin-left: auto;
+        width: 100%;
+        max-width: 220px;
+        margin-top: 6px;
+      }
+      .invoice-summary-row {
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+        padding: 4px 0;
+        color: #666;
+      }
+      .invoice-summary-row.total {
+        border-top: 1px solid #eee;
+        margin-top: 4px;
+        padding-top: 8px;
+        font-size: 15px;
+        font-weight: 700;
+        color: #3e2723;
+      }
+
+      .invoice-footer {
+        text-align: center;
+        font-size: 12px;
+        color: #b39c8a;
+        margin-top: 20px;
+        border-top: 1px dashed #ddd;
+        padding-top: 14px;
+      }
+
+      .btn-print {
+        width: 100%;
+        margin-top: 16px;
+        background: #fff;
+        color: #3e2723;
+        border: 1.5px solid #3e2723;
+        border-radius: 8px;
+        padding: 12px;
+        font-size: 14px;
+        font-weight: 600;
+        font-family: inherit;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+      .btn-print:hover {
+        background: #f1e4d6;
+      }
+
+      @media print {
+        header,
+        .status-actions,
+        .btn-print,
+        .status-sub,
+        .status-icon-done {
+          display: none !important;
+        }
+        body {
+          background: #fff;
+        }
+        .status-wrapper {
+          min-height: auto;
+          padding: 0;
+        }
+        .status-box {
+          box-shadow: none;
+          max-width: 100%;
+          padding: 0;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <a href="index.html" class="logo">☕ Coffee House</a>
+    </header>
+
+    <div class="status-wrapper">
+      <div class="status-box" id="statusBox">
+        <!-- Nội dung được render bằng JS -->
+      </div>
+    </div>
+
+    <script>
+      function getOrders() {
+        return JSON.parse(localStorage.getItem("orders")) || [];
+      }
+
+      function saveOrders(orders) {
+        localStorage.setItem("orders", JSON.stringify(orders));
+      }
+
+      function renderOrderInfo(order) {
+        const itemsText = order.items
+          .map((i) => `${i.name} x${i.quantity}`)
+          .join(", ");
+
+        return `
+          <div class="order-info">
+            <div class="order-info-row">
+              <span>Mã đơn hàng</span>
+              <b>${order.code}</b>
+            </div>
+            <div class="order-info-row">
+              <span>Thời gian đặt</span>
+              <span>${order.date}</span>
+            </div>
+            <p class="order-info-items">${itemsText}</p>
+            <div class="order-info-row">
+              <span>Phương thức</span>
+              <span>${order.payment}</span>
+            </div>
+            <div class="order-info-row">
+              <span>Tổng thanh toán</span>
+              <b>${order.total.toLocaleString()}đ</b>
+            </div>
+          </div>
+        `;
+      }
+
+      // Định dạng tiền
+      function formatVnd(n) {
+        return `${(n || 0).toLocaleString("vi-VN")}đ`;
+      }
+
+      // Hóa đơn chi tiết (hiện sau khi đơn được xác nhận, có thể in ra)
+      function renderInvoice(order) {
+        const hasPrice = order.items.every((i) => typeof i.price === "number");
+
+        const rows = order.items
+          .map((i) => {
+            const lineTotal = hasPrice ? i.price * i.quantity : null;
+            return `
+              <tr>
+                <td class="item-name">${i.name}</td>
+                <td>${i.quantity}</td>
+                <td>${hasPrice ? formatVnd(i.price) : "-"}</td>
+                <td>${hasPrice ? formatVnd(lineTotal) : "-"}</td>
+              </tr>
+            `;
+          })
+          .join("");
+
+        const customerName = order.customerName || order.name;
+        const customerPhone = order.customerPhone || order.phone;
+        const customerAddress = order.customerAddress || order.address;
+
+        const customerBlock =
+          customerName || customerPhone || customerAddress
+            ? `
+              <div class="invoice-customer">
+                ${customerName ? `<div><b>Khách hàng:</b> ${customerName}</div>` : ""}
+                ${customerPhone ? `<div><b>Điện thoại:</b> ${customerPhone}</div>` : ""}
+                ${customerAddress ? `<div><b>Địa chỉ:</b> ${customerAddress}</div>` : ""}
+              </div>
+            `
+            : "";
+
+        const subtotal = hasPrice
+          ? order.items.reduce((sum, i) => sum + i.price * i.quantity, 0)
+          : null;
+        const discount =
+          subtotal !== null ? Math.max(subtotal - order.total, 0) : 0;
+
+        return `
+          <div class="invoice-box" id="invoiceArea">
+            <div class="invoice-head">
+              <div>
+                <h4>☕ Coffee House</h4>
+                <p>Hà Nội · 0123456789</p>
+                <p>coffee@gmail.com</p>
+              </div>
+              <div class="invoice-no">
+                <span>HÓA ĐƠN</span>
+                <b>#${order.code}</b>
+                <span>${order.date}</span>
+              </div>
+            </div>
+
+            ${customerBlock}
+
+            <table class="invoice-table">
+              <thead>
+                <tr>
+                  <th>Sản phẩm</th>
+                  <th>SL</th>
+                  <th>Đơn giá</th>
+                  <th>T.Tiền</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rows}
+              </tbody>
+            </table>
+
+            <div class="invoice-summary">
+              ${
+                subtotal !== null
+                  ? `
+                    <div class="invoice-summary-row">
+                      <span>Tạm tính</span>
+                      <span>${formatVnd(subtotal)}</span>
+                    </div>
+                  `
+                  : ""
+              }
+              ${
+                discount > 0
+                  ? `
+                    <div class="invoice-summary-row">
+                      <span>Giảm giá</span>
+                      <span>-${formatVnd(discount)}</span>
+                    </div>
+                  `
+                  : ""
+              }
+              <div class="invoice-summary-row">
+                <span>Thanh toán</span>
+                <span>${order.payment}</span>
+              </div>
+              <div class="invoice-summary-row total">
+                <span>Tổng cộng</span>
+                <span>${formatVnd(order.total)}</span>
+              </div>
+            </div>
+
+            <div class="invoice-footer">
+              Cảm ơn quý khách đã ủng hộ Coffee House ☕
+            </div>
+          </div>
+        `;
+      }
+
+      function init() {
+        const box = document.getElementById("statusBox");
+        const params = new URLSearchParams(window.location.search);
+        const code = params.get("code");
+
+        const orders = getOrders();
+        const order = orders.find((o) => o.code === code);
+
+        if (!order) {
+          box.innerHTML = `
+            <p class="status-title">Không tìm thấy đơn hàng</p>
+            <p class="not-found">Mã đơn hàng không hợp lệ hoặc đã bị xoá.</p>
+            <div class="status-actions">
+              <a href="index.html" class="btn-primary">Về trang chủ</a>
+            </div>
+          `;
+          return;
+        }
+
+        // Bước 1: hiển thị trạng thái đang xử lý
+        box.innerHTML = `
+          <div class="spinner"></div>
+          <p class="status-title">Đang xử lý đơn hàng của bạn...</p>
+          <p class="status-sub">Vui lòng chờ trong giây lát, đừng tắt trang này.</p>
+          ${renderOrderInfo(order)}
+        `;
+
+        // Bước 2: sau vài giây, chuyển sang trạng thái đã xác nhận
+        setTimeout(() => {
+          order.status = "Đã xác nhận";
+          const updatedOrders = getOrders().map((o) =>
+            o.code === order.code ? order : o,
+          );
+          saveOrders(updatedOrders);
+
+          box.innerHTML = `
+            <div class="status-icon-done">
+              <i class="fa-solid fa-check"></i>
+            </div>
+            <p class="status-title">Đơn hàng đã được xác nhận!</p>
+            <p class="status-sub">Coffee House sẽ liên hệ và giao hàng sớm nhất tới bạn.</p>
+            ${renderInvoice(order)}
+            <button type="button" class="btn-print" onclick="window.print()">
+              <i class="fa-solid fa-print"></i> In hóa đơn
+            </button>
+            <div class="status-actions">
+              <a href="index.html" class="btn-secondary">Về trang chủ</a>
+              <a href="index.html?history=1" class="btn-primary">Xem đơn hàng</a>
+            </div>
+          `;
+        }, 3000);
+      }
+
+      document.addEventListener("DOMContentLoaded", init);
+    </script>
+  </body>
+</html>
