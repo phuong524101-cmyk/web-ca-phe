@@ -513,6 +513,72 @@
       .voucher-msg.success {
         color: #2e7d32;
       }
+      .voucher-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 12px;
+        max-height: 260px;
+        overflow-y: auto;
+        padding-right: 4px;
+      }
+      .voucher-card {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 12px;
+        border: 1.5px dashed #d7a86e;
+        border-radius: 10px;
+        background: #fffaf5;
+        cursor: pointer;
+        transition: 0.15s;
+      }
+      .voucher-card:hover {
+        background: #fdf3e7;
+      }
+      .voucher-card.selected {
+        border-style: solid;
+        border-color: #3e2723;
+        background: #fdf3e7;
+      }
+      .voucher-card-icon {
+        width: 34px;
+        height: 34px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        background: #f1e4d6;
+        color: #d7a86e;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 15px;
+      }
+      .voucher-card.selected .voucher-card-icon {
+        background: #d7a86e;
+        color: #fff;
+      }
+      .voucher-card-info {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+      .voucher-card-info b {
+        font-size: 13px;
+        color: #3e2723;
+        letter-spacing: 0.5px;
+      }
+      .voucher-card-info span {
+        font-size: 12px;
+        color: #8a7364;
+        margin-top: 2px;
+      }
+      .voucher-card-pick {
+        color: #ccc;
+        font-size: 16px;
+      }
+      .voucher-card.selected .voucher-card-pick {
+        color: #2e7d32;
+      }
       .summary-row {
         display: flex;
         justify-content: space-between;
@@ -1151,9 +1217,121 @@
           </button>
         </div>
         <p class="voucher-msg" id="voucherMessage"></p>
-        <small style="color: #999; font-size: 12px">
-          Gợi ý: COFFEE10, COFFEE20 (đơn từ 100k), FREESHIP (đơn từ 50k)
-        </small>
+
+        <div class="voucher-list" id="voucherList">
+          <div
+            class="voucher-card"
+            data-code="COFFEE10"
+            onclick="selectVoucher('COFFEE10')"
+          >
+            <div class="voucher-card-icon"><i class="fa-solid fa-tag"></i></div>
+            <div class="voucher-card-info">
+              <b>COFFEE10</b>
+              <span>Giảm 10% tổng hoá đơn</span>
+            </div>
+            <div class="voucher-card-pick">
+              <i class="fa-regular fa-circle-check"></i>
+            </div>
+          </div>
+
+          <div
+            class="voucher-card"
+            data-code="COFFEE20"
+            onclick="selectVoucher('COFFEE20')"
+          >
+            <div class="voucher-card-icon"><i class="fa-solid fa-tag"></i></div>
+            <div class="voucher-card-info">
+              <b>COFFEE20</b>
+              <span>Giảm 20% (tối đa 50k) cho đơn từ 100.000đ</span>
+            </div>
+            <div class="voucher-card-pick">
+              <i class="fa-regular fa-circle-check"></i>
+            </div>
+          </div>
+
+          <div
+            class="voucher-card"
+            data-code="COFFEE30"
+            onclick="selectVoucher('COFFEE30')"
+          >
+            <div class="voucher-card-icon"><i class="fa-solid fa-tag"></i></div>
+            <div class="voucher-card-info">
+              <b>COFFEE30</b>
+              <span>Giảm 30% (tối đa 70k) cho đơn từ 200.000đ</span>
+            </div>
+            <div class="voucher-card-pick">
+              <i class="fa-regular fa-circle-check"></i>
+            </div>
+          </div>
+
+          <div
+            class="voucher-card"
+            data-code="WELCOME15"
+            onclick="selectVoucher('WELCOME15')"
+          >
+            <div class="voucher-card-icon">
+              <i class="fa-solid fa-gift"></i>
+            </div>
+            <div class="voucher-card-info">
+              <b>WELCOME15</b>
+              <span>Giảm 15% (tối đa 30k) cho mọi đơn hàng</span>
+            </div>
+            <div class="voucher-card-pick">
+              <i class="fa-regular fa-circle-check"></i>
+            </div>
+          </div>
+
+          <div
+            class="voucher-card"
+            data-code="BIRTHDAY"
+            onclick="selectVoucher('BIRTHDAY')"
+          >
+            <div class="voucher-card-icon">
+              <i class="fa-solid fa-cake-candles"></i>
+            </div>
+            <div class="voucher-card-info">
+              <b>BIRTHDAY</b>
+              <span>Giảm 25% (tối đa 40k) cho đơn từ 150.000đ</span>
+            </div>
+            <div class="voucher-card-pick">
+              <i class="fa-regular fa-circle-check"></i>
+            </div>
+          </div>
+
+          <div
+            class="voucher-card"
+            data-code="SUMMER50K"
+            onclick="selectVoucher('SUMMER50K')"
+          >
+            <div class="voucher-card-icon">
+              <i class="fa-solid fa-sun"></i>
+            </div>
+            <div class="voucher-card-info">
+              <b>SUMMER50K</b>
+              <span>Giảm thẳng 50.000đ cho đơn từ 300.000đ</span>
+            </div>
+            <div class="voucher-card-pick">
+              <i class="fa-regular fa-circle-check"></i>
+            </div>
+          </div>
+
+          <div
+            class="voucher-card"
+            data-code="FREESHIP"
+            onclick="selectVoucher('FREESHIP')"
+          >
+            <div class="voucher-card-icon">
+              <i class="fa-solid fa-truck-fast"></i>
+            </div>
+            <div class="voucher-card-info">
+              <b>FREESHIP</b>
+              <span>Miễn phí vận chuyển cho đơn từ 50.000đ</span>
+            </div>
+            <div class="voucher-card-pick">
+              <i class="fa-regular fa-circle-check"></i>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div class="summary-row">
@@ -1689,7 +1867,10 @@
       <p>Email: coffee@gmail.com</p>
       <p>©2026 Coffee House</p>
       <p style="margin-top: 16px">
-        <a href="adm.html" style="color: #d7a86e; font-size: 12px; text-decoration: none">
+        <a
+          href="adm.html"
+          style="color: #d7a86e; font-size: 12px; text-decoration: none"
+        >
           🔐 Quản trị viên
         </a>
       </p>
@@ -1698,5 +1879,44 @@
     <script src="auth.js"></script>
     <script src="script.js"></script>
     <script src="features.js"></script>
+    <script>
+      // Chọn voucher từ danh sách gợi ý (tự điền mã và áp dụng)
+      function selectVoucher(code) {
+        var input = document.getElementById("voucherInput");
+        var alreadySelected =
+          input && input.value.trim().toUpperCase() === code;
+
+        document.querySelectorAll(".voucher-card").forEach(function (card) {
+          card.classList.toggle(
+            "selected",
+            !alreadySelected && card.dataset.code === code,
+          );
+        });
+
+        if (alreadySelected) {
+          // Bấm lại vào voucher đang chọn => bỏ chọn
+          if (typeof removeVoucher === "function") removeVoucher();
+          if (input) input.value = "";
+          return;
+        }
+
+        if (input) input.value = code;
+        if (typeof applyVoucher === "function") applyVoucher();
+      }
+
+      // Khi người dùng bấm "Huỷ" ở voucher đã áp dụng, bỏ luôn trạng thái chọn trên thẻ
+      (function () {
+        var originalRemoveVoucher = window.removeVoucher;
+        window.removeVoucher = function () {
+          if (typeof originalRemoveVoucher === "function")
+            originalRemoveVoucher();
+          document
+            .querySelectorAll(".voucher-card.selected")
+            .forEach(function (card) {
+              card.classList.remove("selected");
+            });
+        };
+      })();
+    </script>
   </body>
 </html>

@@ -27,11 +27,35 @@ const VOUCHERS = {
     maxDiscount: 50000,
     minOrder: 100000,
   },
+  COFFEE30: {
+    type: "percent",
+    value: 30,
+    maxDiscount: 70000,
+    minOrder: 200000,
+  },
   FREESHIP: {
     type: "fixed",
     value: 15000,
     maxDiscount: 15000,
     minOrder: 50000,
+  },
+  WELCOME15: {
+    type: "percent",
+    value: 15,
+    maxDiscount: 30000,
+    minOrder: 0,
+  },
+  SUMMER50K: {
+    type: "fixed",
+    value: 50000,
+    maxDiscount: 50000,
+    minOrder: 300000,
+  },
+  BIRTHDAY: {
+    type: "percent",
+    value: 25,
+    maxDiscount: 40000,
+    minOrder: 150000,
   },
 };
 
